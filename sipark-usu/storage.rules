@@ -1,0 +1,32 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isImageBelowLimit() {
+      return request.resource.contentType.matches('image/.*')
+        && request.resource.size < 5 * 1024 * 1024;
+    }
+
+    // Avatar pengguna
+    match /avatars/{fileName} {
+      allow read: if true;
+      allow write: if isAuthenticated() && isImageBelowLimit();
+    }
+
+    // Lampiran foto bukti laporan
+    match /reports/{fileName} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && isImageBelowLimit();
+    }
+
+    // Banner kegiatan & sampul artikel
+    match /banners/{fileName} {
+      allow read: if true;
+      allow write: if isAuthenticated() && isImageBelowLimit();
+    }
+  }
+}

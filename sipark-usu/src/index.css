@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-light-surface font-body text-light-on-surface antialiased;
+    font-feature-settings: 'ss01' on;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-light-primary;
+  }
+
+  ::selection {
+    background-color: #e5b34255;
+  }
+
+  /* Material Symbols (same convention as the UI sticker sheets) */
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+  }
+
+  .material-symbols-outlined.filled {
+    font-variation-settings:
+      'FILL' 1,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Leaflet tweaks so the map matches the institutional palette */
+.leaflet-container {
+  font-family: 'Poppins', sans-serif;
+  background: #eaf0ec;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  border: 1px solid #d3ddd7;
+  box-shadow: 0 10px 30px -12px rgba(19, 65, 46, 0.3);
+}
+
+.leaflet-popup-content {
+  margin: 14px 16px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+}
+
+.sipark-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(19, 65, 46, 0.35);
+  color: #fff;
+  font-size: 16px;
+}
+
+/* Print-friendly ticket / report */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
