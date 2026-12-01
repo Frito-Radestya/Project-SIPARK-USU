@@ -1,6 +1,6 @@
-# Ignored design & PRD documentation
-UI/
-PRD_SIPARK_USU.md
+# Ignored design & PRD documentation (root only)
+/UI/
+/PRD_SIPARK_USU.md
 
 # Environment variables
 .env

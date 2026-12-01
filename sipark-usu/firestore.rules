@@ -1,0 +1,122 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isUser(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && getUserData().role == 'admin';
+    }
+
+    function isOfficer() {
+      return isAuthenticated() && (getUserData().role == 'officer' || isAdmin());
+    }
+
+    // Users
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isUser(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Parking locations
+    match /parking_locations/{locationId} {
+      allow read: if true; // Publik dapat melihat lokasi dan kapasitas
+      allow write: if isOfficer() || isAdmin();
+    }
+
+    // Parking updates (riwayat pembaruan kapasitas)
+    match /parking_updates/{updateId} {
+      allow read: if true;
+      allow create: if isOfficer() || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // Campus features (gedung, gerbang, fasilitas)
+    match /campus_features/{featureId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Events
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Temporary parking
+    match /temporary_parking/{tempId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Reports (Pengaduan pengguna)
+    match /reports/{reportId} {
+      allow read: if isAuthenticated() && (
+        resource.data.reporterId == request.auth.uid ||
+        isOfficer() ||
+        isAdmin()
+      );
+      allow create: if isAuthenticated();
+      allow update: if isOfficer() || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Report histories (audit timeline penanganan)
+    match /report_histories/{historyId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update, delete: if isAdmin();
+    }
+
+    // Notifications
+    match /notifications/{notifId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow delete: if isAuthenticated() && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // Articles (Edukasi)
+    match /articles/{articleId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Announcements (Pengumuman)
+    match /announcements/{annId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Event parking simulations
+    match /event_parking_simulations/{simId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Activity logs
+    match /activity_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAuthenticated();
+      allow update, delete: if false; // immutable audit log
+    }
+
+    // Settings
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
