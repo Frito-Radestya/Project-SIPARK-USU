@@ -12,8 +12,7 @@ import {
 import { Badge, Button, Card, Icon, LoadingState, ParkingStatusBadge, SmartImage } from '../../components/ui'
 import MapView from '../../components/map/MapView'
 
-const CAMPUS_IMAGE =
-  'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=70'
+const CAMPUS_IMAGE = '/background_beranda.jpeg'
 const STUDENT_IMAGE =
   'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=60'
 
