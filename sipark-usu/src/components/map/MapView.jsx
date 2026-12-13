@@ -94,9 +94,17 @@ export default function MapView({
                   <div className="min-w-[200px]">
                     <p className="font-title text-title-md font-semibold text-light-on-surface">{location.name}</p>
                     <p className="mt-0.5 text-light-on-surface-variant">{location.areaName}</p>
-                    <div className="mt-2">
+                    <div className="mt-2 flex flex-wrap gap-1.5">
                       <ParkingStatusBadge location={location} />
+                      <Badge tone={location.verified ? 'success' : 'warning'}>
+                        {location.verified ? 'Teridentifikasi' : 'Perlu verifikasi'}
+                      </Badge>
                     </div>
+                    {location.plusCode && (
+                      <p className="mt-1.5 font-mono text-[11px] text-light-primary">
+                        Plus Code: {location.plusCode}
+                      </p>
+                    )}
                     <div className="mt-2 grid grid-cols-2 gap-1 border-t border-light-outline-variant pt-2 tabular-nums">
                       <span className="text-light-on-surface-variant">Kapasitas</span>
                       <span className="text-right font-medium">{formatNumber(location.capacity)}</span>
@@ -162,10 +170,24 @@ export default function MapView({
               icon={makeMarkerIcon(style.color, style.icon)}
             >
               <Popup>
-                <div className="min-w-[170px]">
+                <div className="min-w-[190px]">
                   <p className="font-title text-title-md font-semibold text-light-on-surface">{feature.name}</p>
-                  <p className="mt-0.5 capitalize text-light-on-surface-variant">{feature.featureType}</p>
-                  {feature.description && <p className="mt-1">{feature.description}</p>}
+                  <div className="mt-1 flex flex-wrap gap-1">
+                    <Badge tone="neutral" className="capitalize">
+                      {feature.featureType === 'gerbang' && feature.gateCategory === 'alternatif'
+                        ? 'Akses Alternatif'
+                        : feature.featureType === 'gerbang'
+                          ? 'Gerbang Utama'
+                          : feature.featureType}
+                    </Badge>
+                    {feature.coordinateStatus === 'needs_verification' && (
+                      <Badge tone="warning">Perlu verifikasi</Badge>
+                    )}
+                  </div>
+                  {feature.accessType && (
+                    <p className="mt-1 font-medium text-light-primary">{feature.accessType}</p>
+                  )}
+                  {feature.description && <p className="mt-1 text-light-on-surface-variant">{feature.description}</p>}
                 </div>
               </Popup>
             </Marker>

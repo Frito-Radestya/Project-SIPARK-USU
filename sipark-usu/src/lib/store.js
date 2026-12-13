@@ -11,7 +11,7 @@ import {
 import { db as firestore, isFirebaseConfigured } from '../config/firebase'
 import { createDemoDatabase, COLLECTION_NAMES } from './demoData'
 
-const STORAGE_KEY = 'sipark-usu-demo-db-v1'
+const STORAGE_KEY = 'sipark-usu-demo-db-v4'
 const SETTINGS_ID = 'app'
 
 export const dataMode = isFirebaseConfigured ? 'firebase' : 'demo'

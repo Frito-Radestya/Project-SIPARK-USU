@@ -32,17 +32,19 @@ export default function MapPage() {
   const { data: temporaryParking } = useCollection('temporary_parking')
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('semua')
+  const [verifiedOnly, setVerifiedOnly] = useState(false)
   const [layers, setLayers] = useState(LAYERS.map((item) => item.value))
   const [selectedId, setSelectedId] = useState(null)
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase()
     return locations.filter((location) => {
-      if (term && !`${location.name} ${location.areaName}`.toLowerCase().includes(term)) return false
+      if (term && !`${location.name} ${location.areaName} ${location.plusCode || ''}`.toLowerCase().includes(term)) return false
       if (status !== 'semua' && getParkingStatus(location).label.toLowerCase() !== status) return false
+      if (verifiedOnly && !location.verified) return false
       return true
     })
-  }, [locations, search, status])
+  }, [locations, search, status, verifiedOnly])
 
   function toggleLayer(value) {
     setLayers((current) =>
@@ -130,6 +132,11 @@ export default function MapPage() {
                   <option value="penuh">Penuh</option>
                   <option value="tutup">Tutup</option>
                 </Select>
+                <Checkbox
+                  label="Hanya titik teridentifikasi (terbukti)"
+                  checked={verifiedOnly}
+                  onChange={() => setVerifiedOnly((v) => !v)}
+                />
               </div>
             </Card>
 
@@ -165,6 +172,14 @@ export default function MapPage() {
                         </span>
                         <span className="mt-0.5 block truncate font-body text-body-sm text-light-on-surface-variant">
                           {location.areaName}
+                        </span>
+                        <span className="mt-1 flex flex-wrap items-center gap-1.5">
+                          <Badge tone={location.verified ? 'success' : 'warning'}>
+                            {location.verified ? 'Teridentifikasi' : 'Perlu verifikasi'}
+                          </Badge>
+                          {location.plusCode && (
+                            <span className="font-mono text-[11px] text-light-primary">{location.plusCode}</span>
+                          )}
                         </span>
                         <span className="mt-1 flex items-center justify-between font-body text-body-sm">
                           <span className="tabular-nums text-light-on-surface-variant">

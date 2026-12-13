@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useCollection, useDocument } from '../../hooks/useData'
+import { DATA_SOURCE_LABEL } from '../../lib/constants'
 import {
   formatDateTime,
   formatNumber,
@@ -90,6 +91,9 @@ export default function ParkingDetail() {
             actions={
               <>
                 <ParkingStatusBadge location={location} />
+                <Badge tone={location.verified ? 'success' : 'warning'} icon={location.verified ? 'verified' : 'pending'}>
+                  {location.verified ? 'Teridentifikasi' : 'Perlu Verifikasi'}
+                </Badge>
                 <Button to={`/map`} variant="outline" icon="map">
                   Lihat di Peta
                 </Button>
@@ -130,6 +134,12 @@ export default function ParkingDetail() {
                 <InfoRow icon="schedule" label="Jam operasional" value={location.openingHours} />
                 <InfoRow icon="two_wheeler" label="Jenis kendaraan" value={vehicleTypeLabel(location.vehicleTypes)} />
                 <InfoRow icon="source" label="Sumber data" value={DATA_SOURCE_LABEL[location.dataSourceType] || location.dataSourceType} />
+                {location.plusCode && (
+                  <InfoRow icon="pin_drop" label="Plus Code" value={location.plusCode} />
+                )}
+                {location.verificationSource && (
+                  <InfoRow icon="fact_check" label="Status verifikasi" value={location.verificationSource} />
+                )}
               </div>
 
               <div className="mt-6">
