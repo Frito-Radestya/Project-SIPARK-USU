@@ -8,7 +8,7 @@
   }
 
   body {
-    @apply bg-light-surface font-body text-light-on-surface antialiased;
+    @apply bg-light-surface font-body text-light-on-surface antialiased overflow-x-hidden;
     font-feature-settings: 'ss01' on;
   }
 
@@ -66,21 +66,39 @@
 }
 
 /* Leaflet tweaks so the map matches the institutional palette */
+.sipark-map-box {
+  height: var(--map-h-mobile, 320px);
+}
+
+@media (min-width: 640px) {
+  .sipark-map-box {
+    height: var(--map-h-desktop, 460px);
+  }
+}
+
 .leaflet-container {
   font-family: 'Poppins', sans-serif;
   background: #eaf0ec;
+  z-index: 0;
 }
 
 .leaflet-popup-content-wrapper {
   border-radius: 12px;
   border: 1px solid #d3ddd7;
   box-shadow: 0 10px 30px -12px rgba(19, 65, 46, 0.3);
+  max-width: calc(100vw - 48px);
 }
 
 .leaflet-popup-content {
-  margin: 14px 16px;
+  margin: 10px 12px;
   font-size: 12px;
   line-height: 18px;
+}
+
+@media (min-width: 640px) {
+  .leaflet-popup-content {
+    margin: 14px 16px;
+  }
 }
 
 .leaflet-control-attribution {

@@ -58,7 +58,7 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative flex min-h-[520px] items-center overflow-hidden bg-light-primary-container">
+      <section className="relative flex min-h-[420px] items-center overflow-hidden bg-light-primary-container sm:min-h-[520px]">
         <SmartImage
           src={CAMPUS_IMAGE}
           alt="Suasana kampus Universitas Sumatera Utara"
@@ -66,7 +66,7 @@ export default function Home() {
           icon="school"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-light-primary-container/95 via-light-primary-container/80 to-light-primary-container/30" />
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-page-margin py-16 pb-24">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 pb-16 sm:px-page-margin sm:py-16 sm:pb-24">
           <div className="flex max-w-2xl flex-col gap-5">
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-gold-accent/40 bg-light-primary-container/60 px-3 py-1 font-label text-label-sm uppercase tracking-wider text-gold-accent">
               <Icon name="verified" className="text-[1em]" />
@@ -96,7 +96,7 @@ export default function Home() {
       </section>
 
       {/* Summary strip */}
-      <section aria-label="Ringkasan kapasitas parkir" className="relative z-20 mx-auto -mt-12 max-w-7xl px-page-margin">
+      <section aria-label="Ringkasan kapasitas parkir" className="relative z-20 mx-auto -mt-6 max-w-7xl px-4 sm:-mt-12 sm:px-page-margin">
         <Card className="grid grid-cols-1 divide-y divide-light-outline-variant shadow-md sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4">
           {[
             { icon: 'pin_drop', value: `${formatNumber(activeLocations.length)} Lokasi`, label: 'Lokasi Parkir Aktif' },
@@ -212,7 +212,7 @@ export default function Home() {
               ))}
             </div>
             <div className="flex flex-col items-center lg:col-span-4">
-              <div className="relative h-64 w-64 overflow-hidden rounded-full border-4 border-light-surface shadow-md">
+              <div className="relative h-48 w-48 overflow-hidden rounded-full border-4 border-light-surface shadow-md sm:h-64 sm:w-64">
                 <SmartImage
                   src={STUDENT_IMAGE}
                   alt="Aktivitas mahasiswa di kampus USU"

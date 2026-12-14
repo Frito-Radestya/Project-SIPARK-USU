@@ -44,6 +44,7 @@ export default function MapView({
   center,
   zoom = 16,
   height = 460,
+  mobileHeight,
   selectedId,
   layers = ['parking', 'temporary', 'gerbang', 'gedung', 'fasilitas'],
   showLegend = true,
@@ -52,6 +53,15 @@ export default function MapView({
   linkBase = '/parking',
 }) {
   const selected = locations.find((item) => item.id === selectedId)
+  const desktopH = typeof height === 'number' ? `${height}px` : height
+  const mobileH =
+    mobileHeight !== undefined
+      ? typeof mobileHeight === 'number'
+        ? `${mobileHeight}px`
+        : mobileHeight
+      : typeof height === 'number'
+        ? `${Math.min(height, 340)}px`
+        : '320px'
 
   const visibleFeatures = useMemo(
     () => features.filter((item) => layers.includes(item.featureType)),
@@ -61,11 +71,11 @@ export default function MapView({
   return (
     <div
       className={cn(
-        'relative overflow-hidden border border-light-outline-variant bg-light-surface-container-low',
+        'sipark-map-box relative isolate z-0 overflow-hidden border border-light-outline-variant bg-light-surface-container-low',
         rounded && 'rounded-lg',
         className,
       )}
-      style={{ height }}
+      style={{ '--map-h-mobile': mobileH, '--map-h-desktop': desktopH }}
     >
       <MapContainer
         center={center ? [center.lat, center.lng] : [CAMPUS_CENTER.lat, CAMPUS_CENTER.lng]}
@@ -91,7 +101,7 @@ export default function MapView({
                 icon={makeMarkerIcon(STATUS_COLORS[status.label.toLowerCase()] || '#13412E', 'local_parking')}
               >
                 <Popup>
-                  <div className="min-w-[200px]">
+                  <div className="min-w-[170px] max-w-[240px] sm:min-w-[200px] sm:max-w-[280px]">
                     <p className="font-title text-title-md font-semibold text-light-on-surface">{location.name}</p>
                     <p className="mt-0.5 text-light-on-surface-variant">{location.areaName}</p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -170,7 +180,7 @@ export default function MapView({
               icon={makeMarkerIcon(style.color, style.icon)}
             >
               <Popup>
-                <div className="min-w-[190px]">
+                <div className="min-w-[170px] max-w-[240px] sm:min-w-[190px] sm:max-w-[280px]">
                   <p className="font-title text-title-md font-semibold text-light-on-surface">{feature.name}</p>
                   <div className="mt-1 flex flex-wrap gap-1">
                     <Badge tone="neutral" className="capitalize">
@@ -196,9 +206,9 @@ export default function MapView({
       </MapContainer>
 
       {showLegend && (
-        <div className="pointer-events-none absolute bottom-3 left-3 z-[400] rounded-md border border-light-outline-variant bg-light-surface/95 p-3 shadow-card">
-          <p className="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant">Legenda</p>
-          <div className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-1 font-body text-body-sm">
+        <div className="pointer-events-none absolute bottom-2 left-2 z-[400] max-w-[calc(100%-1rem)] rounded-md border border-light-outline-variant bg-light-surface/95 p-2 shadow-card sm:bottom-3 sm:left-3 sm:p-3">
+          <p className="font-label text-[10px] uppercase tracking-wide text-light-on-surface-variant sm:text-label-sm">Legenda</p>
+          <div className="mt-1 grid grid-cols-2 gap-x-3 gap-y-0.5 font-body text-[11px] sm:mt-1.5 sm:gap-x-4 sm:gap-y-1 sm:text-body-sm">
             {[
               ['#15803D', 'Tersedia'],
               ['#B45309', 'Padat'],

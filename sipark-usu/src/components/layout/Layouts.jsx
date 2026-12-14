@@ -125,7 +125,7 @@ export function PublicLayout() {
             </Link>
             <Link
               to="/report"
-              className="bg-gold-accent px-4 py-2.5 font-label text-label-sm uppercase text-on-gold-accent transition-opacity hover:opacity-95"
+              className="whitespace-nowrap bg-gold-accent px-3 py-2 font-label text-label-sm uppercase text-on-gold-accent transition-opacity hover:opacity-95 sm:px-4 sm:py-2.5"
             >
               Pusat Pelaporan
             </Link>
@@ -135,7 +135,7 @@ export function PublicLayout() {
 
       {/* Main navbar */}
       <header className="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface/95 shadow-sm backdrop-blur">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-page-margin">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:gap-4 sm:px-page-margin">
           <Brand />
 
           <nav aria-label="Navigasi utama" className="hidden items-center gap-6 lg:flex">
@@ -198,7 +198,7 @@ export function PublicLayout() {
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-light-outline-variant bg-light-surface px-page-margin py-3 lg:hidden">
+          <div className="border-t border-light-outline-variant bg-light-surface px-4 py-3 sm:px-page-margin lg:hidden">
             <nav aria-label="Navigasi mobile" className="flex flex-col">
               {PUBLIC_NAV.map((item) => (
                 <NavLink
@@ -435,7 +435,7 @@ function NotificationMenu({ user }) {
       {open && (
         <>
           <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 z-40 mt-2 w-80 overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest shadow-float">
+          <div className="absolute right-0 z-40 mt-2 w-[calc(100vw-2rem)] max-w-80 overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest shadow-float">
             <div className="flex items-center justify-between border-b border-light-outline-variant px-4 py-3">
               <p className="font-label text-label-lg text-light-on-surface">Notifikasi</p>
               <Badge tone="info">{unread} baru</Badge>
@@ -587,7 +587,7 @@ export function DashboardLayout({ role, children }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-light-primary-container/50" onClick={() => setMobileOpen(false)} />
-          <div className="absolute left-0 top-0 h-full w-72 shadow-float">{sidebar}</div>
+          <div className="absolute left-0 top-0 h-full w-[min(18rem,85vw)] shadow-float">{sidebar}</div>
         </div>
       )}
 

@@ -102,6 +102,7 @@ export default function MapPage() {
                   layers={layers}
                   selectedId={selectedId}
                   height={560}
+                  mobileHeight={360}
                   zoom={15}
                   rounded={false}
                   showLegend
@@ -145,7 +146,7 @@ export default function MapPage() {
                 <h2 className="font-headline text-headline-sm text-light-on-surface">Daftar lokasi</h2>
                 <Badge tone="info">{filtered.length}</Badge>
               </div>
-              <div className="max-h-[520px] divide-y divide-light-outline-variant overflow-y-auto">
+              <div className="max-h-[360px] divide-y divide-light-outline-variant overflow-y-auto lg:max-h-[520px]">
                 {filtered.length === 0 ? (
                   <EmptyState
                     icon="search_off"

@@ -103,10 +103,10 @@ export default function ParkingDetail() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-page-margin py-8 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-page-margin sm:py-8 lg:grid-cols-12">
         <div className="flex flex-col gap-6 lg:col-span-8">
           <Card className="overflow-hidden">
-            <div className="relative h-64 w-full bg-light-surface-container md:h-80">
+            <div className="relative h-52 w-full bg-light-surface-container sm:h-64 md:h-80">
               <SmartImage
                 src={location.imageUrl}
                 alt={`Area parkir ${location.name}`}
@@ -177,6 +177,7 @@ export default function ParkingDetail() {
               features={features}
               selectedId={location.id}
               height={320}
+              mobileHeight={240}
               zoom={17}
               rounded={false}
               showLegend={false}
