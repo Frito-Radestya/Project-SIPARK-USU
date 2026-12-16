@@ -53,6 +53,7 @@ export default function Education() {
         </div>
       </div>
 
+      {/* Menampilkan artikel unggulan */}
       <div className="mx-auto max-w-7xl px-page-margin py-6">
         {loading ? (
           <LoadingState />
@@ -91,6 +92,7 @@ export default function Education() {
               </Card>
             )}
 
+            {/* Fitur pencarian dan filter kategori */}
             <Card className="mb-6 p-4">
               <div className="flex flex-col gap-3">
                 <SearchInput value={search} onChange={setSearch} placeholder="Cari artikel edukasi…" />
@@ -124,6 +126,7 @@ export default function Education() {
               </div>
             </Card>
 
+            /* Menampilkan hasil pencarian dan daftar artikel */
             {filtered.length === 0 ? (
               <Card>
                 <EmptyState
