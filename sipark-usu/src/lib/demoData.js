@@ -22,6 +22,7 @@ function minutesAgo(minutes) {
 }
 
 const IMG = {
+  // parkir
   parking1:
     'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=900&q=60',
   parking2:
@@ -59,6 +60,7 @@ const IMG = {
     'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=70',
   library:
     'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=60',
+  // agenda
   eventWisuda: '/Wisuda_Periode_II_Tahun_2026.png',
   eventSeminar: '/Seminar_Nasional_Inovasi_Hijau.png',
   eventExpo: '/Pekan_Riset_& _Expo_Mahasiswa_USU.png',
@@ -66,6 +68,7 @@ const IMG = {
   eventJobFair: '/USU_Job_Fair_2027.png',
   eventWorkshop: '/Workshop_Startup_Digital.png',
   eventFutsal: '/Turnamen_Futsal_Antar_Fakultas.png',
+  // edukasi
   artTataTertib: '/Tata_Tertib_Parkir_di_Lingkungan_Universitas_Sumatera_Utara.png',
   artJalurDarurat: '/Mengapa_Jalur_Darurat_Tidak_Boleh_Terhalang.png',
   artTipsJamSibuk: '/Tips_Menemukan_Slot_Parkir_Saat_Jam_Sibuk.jpeg',
