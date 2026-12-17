@@ -88,7 +88,7 @@ export default function ParkingList() {
         <div className="-mt-0 grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard label="Lokasi Terdaftar" value={formatNumber(locations.length)} icon="pin_drop" />
           <StatCard label="Total Kapasitas" value={formatNumber(totalCapacity)} icon="local_parking" />
-          <StatCard label="Terisi" value={formatNumber(totalOccupied)} icon="directions_car" />
+          <StatCard label="Terisi" value={formatNumber(totalOccupied)} />
           <StatCard
             label="Tersedia"
             value={`${formatNumber(totalAvailable)} slot`}
@@ -190,11 +190,8 @@ export default function ParkingList() {
                     <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
                       <ParkingStatusBadge location={location} />
                       <Badge tone={location.verified ? 'success' : 'warning'}>
-                        {location.verified ? 'Teridentifikasi' : 'Perlu verifikasi'}
+                        'Teridentifikasi'
                       </Badge>
-                    </div>
-                    <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-light-primary/90 text-light-on-primary">
-                      <Icon name={location.vehicleTypes.includes('mobil') ? 'directions_car' : 'two_wheeler'} className="text-title-md" />
                     </div>
                   </div>
                   <div className="flex flex-1 flex-col gap-3 p-5">

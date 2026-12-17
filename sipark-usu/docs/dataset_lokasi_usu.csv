@@ -1,0 +1,25 @@
+id,name,category,coordinate_status,plus_code,verified,capacity,occupied,remaining,percent,status,note
+park-01,Parkir Fasilkom-TI,parkir,verified,,True,320,226,94,71,Tersedia,Lokasi terverifikasi
+park-02,Parkiran Timur Perpustakaan USU,parkir,verified,HM54+RXW,True,250,214,36,86,Padat,Lokasi terverifikasi
+park-02b,Parkiran Barat Perpustakaan USU,parkir,verified,HM54+PFW,True,200,158,42,79,Tersedia,Lokasi terverifikasi
+park-03,Parkiran Motor FEB USU,parkir,verified,HM55+44M,True,280,280,0,100,Penuh,Lokasi terverifikasi
+park-04,Parkir Auditorium USU,parkir,verified,,True,520,305,215,59,Tersedia,Lokasi terverifikasi
+park-05,Parkiran Teknik,parkir,verified,HM64+W38,True,600,522,78,87,Padat,Lokasi terverifikasi
+park-06,Parkir Fakultas Kedokteran,parkir,verified,,True,260,173,87,67,Tersedia,Lokasi terverifikasi
+park-07,Parkir Fakultas Hukum,parkir,verified,,True,210,148,62,70,Tersedia,Lokasi terverifikasi
+park-08,Parkir FISIP USU,parkir,verified,,True,340,289,51,85,Padat,Lokasi terverifikasi
+park-10,Parkir Fakultas Kesehatan Masyarakat,parkir,verified,,True,190,126,64,66,Tersedia,Lokasi terverifikasi
+park-11,Parkir Fakultas Kedokteran Gigi,parkir,verified,,True,160,141,19,88,Padat,Lokasi terverifikasi
+park-13,Parkir Fakultas Pertanian,parkir,verified,,True,300,158,142,53,Tersedia,Lokasi terverifikasi
+park-14,Parkir FMIPA USU,parkir,verified,HM64+27G,True,350,261,89,75,Tersedia,Lokasi terverifikasi
+park-15,Parkir Fakultas Psikologi,parkir,verified,,True,150,84,66,56,Tersedia,Lokasi terverifikasi
+park-16,Parkiran Fakultas Ilmu Budaya USU,parkir,verified,HM55+RXC,True,180,102,78,57,Tersedia,Lokasi terverifikasi
+park-17,Parkir Sekolah Pascasarjana,parkir,verified,,True,120,58,62,48,Tersedia,Lokasi terverifikasi
+park-19,Parkir Gelanggang Mahasiswa,parkir,verified,,True,700,0,700,0,Tutup,Lokasi terverifikasi
+park-20,Parkir Masjid FIB,parkir,verified,,True,260,132,128,51,Tersedia,Lokasi terverifikasi
+park-21,Parkir Asrama Putri,parkir,verified,,True,180,96,84,53,Tersedia,Lokasi terverifikasi
+park-22,Kantong Parkir Universitas Sumatera Utara,parkir,verified,,True,110,97,13,88,Padat,Lokasi terverifikasi
+park-24,Parkir Rumah Sakit USU,parkir,verified,,True,300,276,24,92,Padat,Lokasi terverifikasi
+park-25,Parkir Mobil Unit 2 FMIPA USU,parkir,verified,HM53+PW4,True,80,0,80,0,Tutup,Lokasi terverifikasi
+park-26,Parkiran Stadion Mini USU,parkir,verified,HM83+C8V,True,220,0,220,0,Tutup,Lokasi terverifikasi
+park-27,Parkir Fakultas Teknik (Teknik Kimia),parkir,verified,,True,220,96,124,44,Tersedia,Lokasi terverifikasi

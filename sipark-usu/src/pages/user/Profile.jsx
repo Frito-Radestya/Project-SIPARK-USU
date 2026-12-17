@@ -28,7 +28,7 @@ export default function Profile() {
   const { user, isDemo, updateProfileData, changePassword, logout } = useAuth()
   const { toast } = useToast()
   const navigate = useNavigate()
-  const { data: reports } = useCollection('reports', { filter: (item) => item.reporterId === user?.id })
+  const { data: reports } = useCollection('reports', { where: { field: 'reporterId', value: user?.id }, filter: (item) => item.reporterId === user?.id })
 
   const [form, setForm] = useState({
     fullName: user?.fullName || '',

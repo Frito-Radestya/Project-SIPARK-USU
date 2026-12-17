@@ -39,18 +39,36 @@ async function compressImage(file, maxWidth = 1200, quality = 0.72) {
   })
 }
 
+function dataUrlToBlob(dataUrl) {
+  const [header, base64] = dataUrl.split(',')
+  const mime = /data:([^;]+);/.exec(header)?.[1] || 'image/jpeg'
+  const binary = atob(base64)
+  const bytes = new Uint8Array(binary.length)
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index)
+  return new Blob([bytes], { type: mime })
+}
+
 export async function uploadImage(file, folder = 'reports') {
   const error = validateImageFile(file)
   if (error) throw new Error(error)
 
+  const compressed = await compressImage(file)
   if (!isFirebaseConfigured) {
-    return compressImage(file)
+    return compressed
   }
 
-  const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`
-  const storageRef = ref(storage, `${folder}/${filename}`)
-  await uploadBytes(storageRef, file, { contentType: file.type })
-  return getDownloadURL(storageRef)
+  try {
+    const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}.jpg`
+    const storageRef = ref(storage, `${folder}/${filename}`)
+    const blob = dataUrlToBlob(compressed)
+    await uploadBytes(storageRef, blob, { contentType: blob.type })
+    return await getDownloadURL(storageRef)
+  } catch (uploadError) {
+    // Jika Firebase Storage belum tersedia/belum di-provision (404/permission),
+    // gambar tetap tersimpan sebagai data URL terkompresi di dokumen Firestore.
+    console.warn('Upload ke Firebase Storage gagal, memakai data URL terkompresi:', uploadError)
+    return compressed
+  }
 }
 
 export { MAX_FILE_SIZE, ALLOWED_TYPES }

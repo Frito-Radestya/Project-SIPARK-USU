@@ -18,7 +18,7 @@ const STUDENT_IMAGE =
 
 function SectionHeading({ eyebrow, title, action }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-8 sm:gap-4">
       <div>
         <span className="font-label text-label-sm uppercase tracking-wider text-light-primary">{eyebrow}</span>
         <h2 className="mt-1 font-headline text-headline-lg-mobile text-light-on-surface md:text-headline-lg">{title}</h2>
@@ -67,7 +67,7 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-light-primary-container/95 via-light-primary-container/80 to-light-primary-container/30" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 pb-16 sm:px-page-margin sm:py-16 sm:pb-24">
-          <div className="flex max-w-2xl flex-col gap-5">
+          <div className="flex max-w-2xl flex-col gap-4 sm:gap-5">
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-gold-accent/40 bg-light-primary-container/60 px-3 py-1 font-label text-label-sm uppercase tracking-wider text-gold-accent">
               <Icon name="verified" className="text-[1em]" />
               Sistem Informasi Parkir Kampus
@@ -100,8 +100,8 @@ export default function Home() {
         <Card className="grid grid-cols-1 divide-y divide-light-outline-variant shadow-md sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4">
           {[
             { icon: 'pin_drop', value: `${formatNumber(activeLocations.length)} Lokasi`, label: 'Lokasi Parkir Aktif' },
-            { icon: 'directions_car', value: `${formatNumber(totalCapacity)} Slot`, label: 'Total Kapasitas' },
-            { icon: 'two_wheeler', value: `${formatNumber(totalOccupied)} Unit`, label: 'Kendaraan Terisi' },
+            { icon: 'local_parking', value: `${formatNumber(totalCapacity)} Slot`, label: 'Total Kapasitas' },
+            { icon: 'speed', value: `${formatNumber(totalOccupied)} Unit`, label: 'Kendaraan Terisi' },
             {
               icon: 'check_circle',
               value: `${formatNumber(totalAvailable)} Slot`,
@@ -109,12 +109,12 @@ export default function Home() {
               tone: 'success',
             },
           ].map((item) => (
-            <div key={item.label} className="flex items-center gap-4 p-6">
+            <div key={item.label} className="flex items-center gap-3 p-4 sm:gap-4 sm:p-6">
               <div
                 className={
                   item.tone === 'success'
-                    ? 'flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-success-container text-on-success-container'
-                    : 'flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-light-surface-container-low text-light-primary'
+                    ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-success-container text-on-success-container sm:h-12 sm:w-12'
+                    : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-light-surface-container-low text-light-primary sm:h-12 sm:w-12'
                 }
               >
                 <Icon name={item.icon} className="text-headline-md" />
@@ -201,9 +201,9 @@ export default function Home() {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="flex h-full flex-col items-center gap-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 text-center transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary"
+                  className="flex h-full flex-col items-center gap-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 text-center transition-all duration-state-change sm:p-6 hover:-translate-y-0.5 hover:border-light-primary"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-light-surface-container-low text-light-primary">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-light-surface-container-low text-light-primary sm:h-12 sm:w-12">
                     <Icon name={item.icon} className="text-headline-md" />
                   </div>
                   <h3 className="font-title text-title-md text-light-on-surface">{item.title}</h3>
@@ -261,11 +261,8 @@ export default function Home() {
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                         icon="local_parking"
                       />
-                      <div className="absolute -bottom-5 left-5 flex h-10 w-10 items-center justify-center rounded-full border-2 border-light-surface bg-light-primary text-light-on-primary">
-                        <Icon name={location.vehicleTypes.includes('mobil') ? 'directions_car' : 'two_wheeler'} className="text-title-md" />
-                      </div>
                     </div>
-                    <div className="flex flex-1 flex-col justify-between gap-3 p-5 pt-7">
+                    <div className="flex flex-1 flex-col justify-between gap-3 p-5">
                       <div>
                         <div className="mb-1 flex items-start justify-between gap-2">
                           <h3 className="font-title text-title-md text-light-on-surface">{location.name}</h3>
@@ -366,7 +363,7 @@ export default function Home() {
               { icon: 'monitoring', title: '2. Pantau Informasi', text: 'Periksa status kepadatan yang diperbarui petugas lapangan serta pengumuman parkir sementara saat ada agenda kampus.' },
               { icon: 'campaign', title: '3. Laporkan Masalah', text: 'Masuk dengan akun sivitas akademika untuk mengirim laporan kendala parkir beserta foto bukti dan pantau progresnya.' },
             ].map((item) => (
-              <div key={item.title} className="flex h-full flex-col gap-3 rounded-md border border-light-outline-variant bg-light-surface-container-low p-6">
+              <div key={item.title} className="flex h-full flex-col gap-3 rounded-md border border-light-outline-variant bg-light-surface-container-low p-4 sm:p-6">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-light-primary text-light-on-primary">
                   <Icon name={item.icon} className="text-title-md" />
                 </div>
@@ -416,7 +413,7 @@ export default function Home() {
       {/* CTA */}
       <section className="bg-light-surface py-section">
         <div className="mx-auto max-w-7xl px-page-margin">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-lg bg-light-primary p-8 text-light-on-primary md:flex-row md:items-center md:p-10">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-lg bg-light-primary p-5 text-light-on-primary sm:p-8 md:flex-row md:items-center md:p-10">
             <div className="max-w-2xl">
               <span className="font-label text-label-sm uppercase tracking-wider text-gold-accent">Pusat Pelaporan</span>
               <h2 className="mt-2 font-headline text-headline-lg-mobile text-light-on-primary text-balance md:text-headline-lg">

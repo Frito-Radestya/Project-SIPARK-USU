@@ -30,6 +30,7 @@ const STATUS_FILTERS = [
 export default function MyReports() {
   const { user } = useAuth()
   const { data: reports, loading } = useCollection('reports', {
+    where: { field: 'reporterId', value: user?.id },
     filter: (item) => item.reporterId === user?.id,
   })
 

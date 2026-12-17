@@ -203,8 +203,8 @@ export default function MapManager() {
                         className="text-title-md text-light-primary"
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-label text-label-sm text-light-on-surface">{item.name}</span>
-                        <span className="block truncate font-body text-body-sm text-light-on-surface-variant">
+                        <span className="block line-clamp-2 font-label text-label-sm text-light-on-surface">{item.name}</span>
+                        <span className="block line-clamp-2 font-body text-body-sm text-light-on-surface-variant">
                           {item.subtitle}
                         </span>
                       </span>

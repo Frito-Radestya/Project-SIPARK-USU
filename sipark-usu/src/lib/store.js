@@ -5,8 +5,10 @@ import {
   doc,
   getDoc,
   getDocs,
+  query,
   setDoc,
   updateDoc,
+  where,
 } from 'firebase/firestore'
 import { db as firestore, isFirebaseConfigured } from '../config/firebase'
 import { createDemoDatabase, COLLECTION_NAMES } from './demoData'
@@ -64,7 +66,15 @@ export async function listDocs(collectionName, options = {}) {
     return sortItems(items, options)
   }
 
-  const snapshot = await getDocs(collection(firestore, collectionName))
+  const constraints = []
+  if (options.where?.field && options.where.value !== undefined && options.where.value !== null) {
+    constraints.push(where(options.where.field, '==', options.where.value))
+  }
+  const snapshot = await getDocs(
+    constraints.length
+      ? query(collection(firestore, collectionName), ...constraints)
+      : collection(firestore, collectionName),
+  )
   let items = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }))
   if (typeof options.filter === 'function') items = items.filter(options.filter)
   return sortItems(items, options)
@@ -169,7 +179,20 @@ export async function seedFirestore(onProgress) {
     const items = database[collectionName] || []
     for (const item of items) {
       const { id, ...rest } = item
-      await setDoc(doc(firestore, collectionName, id), rest)
+      try {
+        await setDoc(doc(firestore, collectionName, id), rest)
+      } catch (error) {
+        const denied = error?.code === 'permission-denied'
+        if (denied && collectionName === 'notifications') {
+          // Notifikasi hanya boleh diubah pemiliknya; admin dapat menghapus lalu membuat ulang.
+          await deleteDoc(doc(firestore, collectionName, id)).catch(() => {})
+          await setDoc(doc(firestore, collectionName, id), rest)
+        } else if (denied && collectionName === 'activity_logs') {
+          // Activity log bersifat immutable; dokumen lama dilewati.
+        } else {
+          throw error
+        }
+      }
     }
     onProgress?.(collectionName, items.length)
   }

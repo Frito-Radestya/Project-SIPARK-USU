@@ -1,13 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { useDocument } from '../../hooks/useData'
 import { PRIORITIES, REPORT_CATEGORY_LABEL, REPORT_STATUS } from '../../lib/constants'
 import { changeReportStatus } from '../../lib/reportWorkflow'
-import { logActivity } from '../../lib/store'
+import { createDoc, logActivity, updateDocById } from '../../lib/store'
 import { uploadImage, validateImageFile } from '../../lib/upload'
-import { formatDateTime } from '../../lib/utils'
+import { formatDateTime, formatNumber, getParkingStatus, occupancyPercent } from '../../lib/utils'
 import {
   Alert,
   Badge,
@@ -18,23 +18,35 @@ import {
   EmptyState,
   FormField,
   Icon,
+  Input,
   LoadingState,
   PageHeader,
+  ParkingStatusBadge,
+  ProgressBar,
   ReportStatusBadge,
   Textarea,
 } from '../../components/ui'
+
+const FIELD_CONDITIONS = [
+  { value: 'normal', label: 'Tersedia / belum penuh', hint: 'Slot masih tersedia di lokasi.' },
+  { value: 'padat', label: 'Padat', hint: 'Kendaraan banyak, antrean mulai terjadi.' },
+  { value: 'penuh', label: 'Penuh', hint: 'Tidak ada slot tersisa.' },
+  { value: 'tutup', label: 'Tutup', hint: 'Area sedang tidak beroperasi.' },
+]
 
 export default function TaskUpdate() {
   const { id } = useParams()
   const { user } = useAuth()
   const { toast } = useToast()
   const { data: report, loading } = useDocument('reports', id)
+  const { data: location } = useDocument('parking_locations', report?.parkingLocationId)
 
   const [form, setForm] = useState({
     status: 'dalam_penanganan',
     note: '',
     internal: false,
   })
+  const [field, setField] = useState({ count: '', condition: 'normal', notes: '' })
   const [photo, setPhoto] = useState(null)
   const [photoPreview, setPhotoPreview] = useState('')
   const [photoError, setPhotoError] = useState('')
@@ -45,9 +57,32 @@ export default function TaskUpdate() {
 
   const status = form.status
 
-  function update(field, value) {
-    setForm((current) => ({ ...current, [field]: value }))
-    setErrors((current) => ({ ...current, [field]: '' }))
+  useEffect(() => {
+    if (!location) return
+    setField((current) => {
+      if (current.count !== '') return current
+      const label = getParkingStatus(location).label
+      const condition = label === 'Penuh' ? 'penuh' : label === 'Padat' ? 'padat' : label === 'Tutup' ? 'tutup' : 'normal'
+      return { count: location.occupiedCount ?? 0, condition, notes: '' }
+    })
+  }, [location])
+
+  function update(fieldName, value) {
+    setForm((current) => ({ ...current, [fieldName]: value }))
+    setErrors((current) => ({ ...current, [fieldName]: '' }))
+  }
+
+  function updateField(fieldName, value) {
+    setField((current) => ({ ...current, [fieldName]: value }))
+    setErrors((current) => ({ ...current, fieldCount: '' }))
+  }
+
+  function selectCondition(value) {
+    setField((current) => ({
+      ...current,
+      condition: value,
+      count: value === 'penuh' && location ? String(location.capacity) : current.count,
+    }))
   }
 
   function handlePhoto(event) {
@@ -78,6 +113,15 @@ export default function TaskUpdate() {
     }
     if (status === 'selesai' && !form.note.trim()) {
       next.note = 'Jelaskan tindakan yang telah diselesaikan.'
+    }
+    if (location) {
+      if (field.count === '' || Number.isNaN(Number(field.count))) {
+        next.fieldCount = 'Jumlah kendaraan terisi wajib diisi dengan angka.'
+      } else if (Number(field.count) < 0) {
+        next.fieldCount = 'Jumlah kendaraan tidak boleh negatif.'
+      } else if (Number(field.count) > Number(location.capacity) * 1.5) {
+        next.fieldCount = 'Jumlah melebihi 150% kapasitas. Periksa kembali hasil pengamatan.'
+      }
     }
     setErrors(next)
     if (Object.keys(next).length) return
@@ -115,6 +159,40 @@ export default function TaskUpdate() {
         entityId: report.id,
         metadata: { statusBaru: status, catatanInternal: form.internal },
       })
+
+      if (location && field.count !== '') {
+        const newCount = Number(field.count)
+        const observedAt = new Date().toISOString()
+        await updateDocById('parking_locations', location.id, {
+          occupiedCount: newCount,
+          lastUpdatedAt: observedAt,
+          dataSourceType: 'manual',
+          operationalStatus: field.condition === 'tutup' ? 'tutup' : 'aktif',
+        })
+        await createDoc('parking_updates', {
+          parkingLocationId: location.id,
+          officerId: user.id,
+          officerName: user.fullName,
+          previousCount: Number(location.occupiedCount || 0),
+          newCount,
+          vehicleType: location.vehicleTypes?.[0] || 'motor',
+          condition: field.condition,
+          notes: field.notes.trim() || form.note.trim(),
+          createdAt: observedAt,
+        })
+        await logActivity({
+          actor: user,
+          action: `Memperbarui kondisi lapangan ${location.name}`,
+          entityType: 'parking_location',
+          entityId: location.id,
+          metadata: {
+            sebelumnya: Number(location.occupiedCount || 0),
+            terbaru: newCount,
+            kondisi: field.condition,
+            laporan: report.ticketNumber,
+          },
+        })
+      }
 
       toast(
         status === 'selesai'
@@ -180,6 +258,15 @@ export default function TaskUpdate() {
             <p className="font-body text-body-sm text-light-on-surface-variant">Catatan tindakan</p>
             <p className="mt-1 font-body text-body-md text-light-on-surface">{form.note}</p>
           </div>
+          {location && (
+            <div className="mt-3 rounded border border-light-outline-variant bg-light-surface-container-low p-4 text-left">
+              <p className="font-body text-body-sm text-light-on-surface-variant">Kondisi lapangan parkir</p>
+              <p className="mt-1 font-body text-body-md text-light-on-surface">
+                {location.name}: {FIELD_CONDITIONS.find((item) => item.value === field.condition)?.label} —{' '}
+                {formatNumber(Number(field.count))} / {formatNumber(location.capacity)} slot
+              </p>
+            </div>
+          )}
           <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
             <Button to={`/officer/tasks/${report.id}`} icon="visibility">Lihat Detail Tugas</Button>
             <Button to="/officer/tasks" variant="outline" icon="assignment">Daftar Tugas</Button>
@@ -289,6 +376,97 @@ export default function TaskUpdate() {
             </span>
           </label>
         </Card>
+
+        {location && (
+          <Card className="p-5">
+            <CardHeader
+              title="Kondisi lapangan parkir"
+              description="Tinjau lokasi yang dilaporkan lalu perbarui kondisi parkir saat ini — sudah penuh atau belum."
+            />
+            <div className="mt-3 rounded border border-light-outline-variant bg-light-surface-container-low p-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <p className="font-label text-label-lg text-light-on-surface">{location.name}</p>
+                  <p className="font-body text-body-sm text-light-on-surface-variant">{location.areaName}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <ParkingStatusBadge location={location} />
+                  <span className="font-body text-body-sm text-light-on-surface-variant">
+                    {formatNumber(location.occupiedCount)} / {formatNumber(location.capacity)} slot
+                  </span>
+                </div>
+              </div>
+              <ProgressBar
+                value={occupancyPercent(location)}
+                tone={occupancyPercent(location) >= 100 ? 'error' : occupancyPercent(location) >= 80 ? 'warning' : 'success'}
+                showLabel
+                className="mt-3"
+              />
+            </div>
+
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {FIELD_CONDITIONS.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => selectCondition(option.value)}
+                  className={`flex items-start gap-2.5 rounded border p-3 text-left transition-colors ${
+                    field.condition === option.value
+                      ? 'border-light-primary bg-light-surface-container-low'
+                      : 'border-light-outline-variant hover:bg-light-surface-container-low'
+                  }`}
+                >
+                  <Icon
+                    name={field.condition === option.value ? 'radio_button_checked' : 'radio_button_unchecked'}
+                    className="mt-0.5 text-title-md text-light-primary"
+                  />
+                  <span>
+                    <span className="block font-label text-label-lg text-light-on-surface">{option.label}</span>
+                    <span className="block font-body text-body-sm text-light-on-surface-variant">{option.hint}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <FormField
+                label="Jumlah kendaraan terisi"
+                htmlFor="fieldCount"
+                required
+                error={errors.fieldCount}
+                hint={`Kapasitas ${formatNumber(location.capacity)} slot`}
+              >
+                <Input
+                  id="fieldCount"
+                  type="number"
+                  min="0"
+                  step="1"
+                  inputMode="numeric"
+                  value={field.count}
+                  onChange={(event) => updateField('count', event.target.value)}
+                />
+              </FormField>
+              <FormField label="Catatan kondisi lapangan" htmlFor="fieldNotes" hint="Opsional.">
+                <Input
+                  id="fieldNotes"
+                  value={field.notes}
+                  onChange={(event) => updateField('notes', event.target.value)}
+                  placeholder="Contoh: Area penuh, kendaraan diarahkan ke parkir lain."
+                />
+              </FormField>
+            </div>
+
+            {Number(field.count) > Number(location.capacity) && (
+              <Alert tone="warning" title="Jumlah melebihi kapasitas" className="mt-3">
+                Pastikan angka sesuai pengamatan di lapangan.
+              </Alert>
+            )}
+            <p className="mt-2 font-body text-body-sm text-light-on-surface-variant">
+              Pembaruan kondisi langsung tampil di halaman publik (Informasi Parkir &amp; Peta Kampus) dengan
+              waktu pembaruan terbaru dan tercatat pada riwayat pembaruan lokasi.
+            </p>
+          </Card>
+        )}
 
         <Card className="p-5">
           <CardHeader

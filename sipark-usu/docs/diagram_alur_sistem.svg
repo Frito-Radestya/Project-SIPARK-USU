@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="800" viewBox="0 0 1160 800">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4B5952"/></marker></defs>
+<rect width="1160" height="800" fill="#FFFFFF"/>
+<text x="24" y="32" font-family="Arial" font-size="18" font-weight="bold" fill="#13412E">Diagram Alur Sistem SIPARK USU</text>
+<rect x="40" y="60" width="240" height="60" rx="10" fill="#F4F7F5" stroke="#3B6752" stroke-width="2"/>
+<text x="52" y="82" font-family="Arial" font-size="14" font-weight="bold" fill="#13412E">Pengunjung / Pengguna</text>
+<text x="52" y="100" font-family="Arial" font-size="11" fill="#2F3E37">Melihat info parkir, melapor</text>
+<rect x="460" y="60" width="240" height="60" rx="10" fill="#F4F7F5" stroke="#3B6752" stroke-width="2"/>
+<text x="472" y="82" font-family="Arial" font-size="14" font-weight="bold" fill="#13412E">Petugas Parkir</text>
+<text x="472" y="100" font-family="Arial" font-size="11" fill="#2F3E37">Update kapasitas, tangani tugas</text>
+<rect x="880" y="60" width="240" height="60" rx="10" fill="#F4F7F5" stroke="#3B6752" stroke-width="2"/>
+<text x="892" y="82" font-family="Arial" font-size="14" font-weight="bold" fill="#13412E">Administrator</text>
+<text x="892" y="100" font-family="Arial" font-size="11" fill="#2F3E37">Kelola data, verifikasi &amp; delegasi laporan</text>
+<rect x="40" y="170" width="330" height="105" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="52" y="192" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">Halaman Publik</text>
+<text x="52" y="210" font-family="Arial" font-size="11" fill="#D9E4DE">Beranda • Informasi Parkir</text>
+<text x="52" y="227" font-family="Arial" font-size="11" fill="#D9E4DE">Peta Kampus (Leaflet) • Agenda Kegiatan</text>
+<text x="52" y="244" font-family="Arial" font-size="11" fill="#D9E4DE">Edukasi • Pusat Pelaporan</text>
+<rect x="400" y="170" width="250" height="105" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="412" y="192" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">Dashboard Pengguna</text>
+<text x="412" y="210" font-family="Arial" font-size="11" fill="#D9E4DE">Buat laporan + foto</text>
+<text x="412" y="227" font-family="Arial" font-size="11" fill="#D9E4DE">Lacak status tiket</text>
+<text x="412" y="244" font-family="Arial" font-size="11" fill="#D9E4DE">Notifikasi • Profil</text>
+<rect x="680" y="170" width="220" height="105" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="692" y="192" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">Dashboard Petugas</text>
+<text x="692" y="210" font-family="Arial" font-size="11" fill="#D9E4DE">Lokasi Parkir Saya</text>
+<text x="692" y="227" font-family="Arial" font-size="11" fill="#D9E4DE">Update kapasitas</text>
+<text x="692" y="244" font-family="Arial" font-size="11" fill="#D9E4DE">Daftar Tugas</text>
+<rect x="920" y="170" width="200" height="105" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="932" y="192" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">Dashboard Admin</text>
+<text x="932" y="210" font-family="Arial" font-size="11" fill="#D9E4DE">Manajemen parkir, peta,</text>
+<text x="932" y="227" font-family="Arial" font-size="11" fill="#D9E4DE">kegiatan, laporan, pengguna,</text>
+<text x="932" y="244" font-family="Arial" font-size="11" fill="#D9E4DE">simulasi, analitik, seed</text>
+<rect x="40" y="330" width="1080" height="90" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="52" y="352" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">Lapisan Aplikasi — React 19 + Vite + Tailwind CSS + react-router-dom</text>
+<text x="52" y="370" font-family="Arial" font-size="11" fill="#D9E4DE">AuthContext (sesi &amp; peran) • hooks useCollection/useDocument • store.js: listDocs / getDocById / createDoc / updateDocById / deleteDocById</text>
+<text x="52" y="387" font-family="Arial" font-size="11" fill="#D9E4DE">logActivity • notifyUser • changeReportStatus / assignReport / rejectReport • uploadImage (validasi &amp; kompresi gambar)</text>
+<rect x="40" y="470" width="530" height="130" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="52" y="492" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">Firebase (mode produksi)</text>
+<text x="52" y="510" font-family="Arial" font-size="11" fill="#D9E4DE">Firebase Authentication — login &amp; peran pengguna</text>
+<text x="52" y="527" font-family="Arial" font-size="11" fill="#D9E4DE">Cloud Firestore — 14 koleksi data (parking_locations, reports, events, dll.)</text>
+<text x="52" y="544" font-family="Arial" font-size="11" fill="#D9E4DE">Cloud Storage — unggah foto banner &amp; bukti laporan</text>
+<rect x="600" y="470" width="520" height="130" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="612" y="492" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">Mode Demo (tanpa konfigurasi Firebase)</text>
+<text x="612" y="510" font-family="Arial" font-size="11" fill="#D9E4DE">Data seed tersimpan di localStorage browser</text>
+<text x="612" y="527" font-family="Arial" font-size="11" fill="#D9E4DE">Koleksi sama dengan Firestore (createDemoDatabase)</text>
+<text x="612" y="544" font-family="Arial" font-size="11" fill="#D9E4DE">Upload gambar dikompres menjadi data URL</text>
+<rect x="40" y="650" width="1080" height="70" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="52" y="672" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">Layanan Peta &amp; Data Eksternal</text>
+<text x="52" y="690" font-family="Arial" font-size="11" fill="#D9E4DE">Leaflet + react-leaflet (Marker, Popup, Circle) • Tile OpenStreetMap • Recharts untuk grafik dashboard analitik</text>
+<rect x="880" y="60" width="240" height="60" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="892" y="82" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">Administrator</text>
+<text x="892" y="100" font-family="Arial" font-size="11" fill="#D9E4DE">Kelola data, verifikasi &amp; delegasi laporan</text>
+<line x1="160" y1="120" x2="160" y2="170" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="160.0" y="140.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">akses publik</text>
+<line x1="160" y1="120" x2="470" y2="170" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="315.0" y="140.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">login pengguna</text>
+<line x1="580" y1="120" x2="790" y2="170" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="1000" y1="120" x2="1010" y2="170" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="370" y1="222" x2="400" y2="222" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="650" y1="222" x2="680" y2="222" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="900" y1="222" x2="920" y2="222" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="200" y1="275" x2="200" y2="330" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="520" y1="275" x2="520" y2="330" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="790" y1="275" x2="790" y2="330" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="1010" y1="275" x2="1010" y2="330" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="300" y1="420" x2="300" y2="470" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="300.0" y="440.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">baca / tulis data</text>
+<line x1="860" y1="420" x2="860" y2="470" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="560" y1="535" x2="600" y2="535" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="580.0" y="530.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">data lokasi</text>
+<line x1="300" y1="600" x2="300" y2="650" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="300.0" y="620.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">geometry {lat,lng}</text>
+<
+t
+e
+x
+t
+ 
+x
+=
+"
+2
+4
+"
+ 
+y
+=
+"
+7
+7
+5
+"
+ 
+f
+o
+n
+t
+-
+f
+a
+m
+i
+l
+y
+=
+"
+A
+r
+i
+a
+l
+"
+ 
+f
+o
+n
+t
+-
+s
+i
+z
+e
+=
+"
+1
+1
+"
+ 
+f
+i
+l
+l
+=
+"
+#
+5
+5
+5
+"
+>
+K
+e
+t
+e
+r
+a
+n
+g
+a
+n
+:
+ 
+s
+e
+m
+u
+a
+ 
+h
+a
+l
+a
+m
+a
+n
+ 
+m
+e
+m
+b
+a
+c
+a
+ 
+k
+o
+l
+e
+k
+s
+i
+ 
+y
+a
+n
+g
+ 
+s
+a
+m
+a
+ 
+s
+e
+h
+i
+n
+g
+g
+a
+ 
+p
+e
+r
+u
+b
+a
+h
+a
+n
+ 
+d
+a
+r
+i
+ 
+a
+d
+m
+i
+n
+/
+p
+e
+t
+u
+g
+a
+s
+ 
+l
+a
+n
+g
+s
+u
+n
+g
+ 
+t
+a
+m
+p
+i
+l
+ 
+d
+i
+ 
+h
+a
+l
+a
+m
+a
+n
+ 
+p
+u
+b
+l
+i
+k
+.
+<
+/
+t
+e
+x
+t
+>
+</svg>

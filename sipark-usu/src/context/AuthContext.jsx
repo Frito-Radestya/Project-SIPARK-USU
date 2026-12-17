@@ -16,7 +16,7 @@ const SESSION_KEY = 'sipark-usu-demo-session'
 const AuthContext = createContext(null)
 
 function demoDb() {
-  return JSON.parse(localStorage.getItem('sipark-usu-demo-db-v1') || 'null')
+  return JSON.parse(localStorage.getItem('sipark-usu-demo-db-v4') || 'null')
 }
 
 export function AuthProvider({ children }) {

@@ -201,7 +201,7 @@ export default function ReportDetail() {
                       className="h-48 w-full object-cover transition-transform group-hover:scale-[1.02]"
                     />
                     <div className="flex items-center justify-between gap-2 p-2">
-                      <span className="truncate font-body text-body-sm text-light-on-surface">
+                      <span className="line-clamp-2 break-all font-body text-body-sm text-light-on-surface">
                         {attachment.fileName || 'Foto bukti'}
                       </span>
                       <Icon name="open_in_new" className="text-body-md text-light-primary" />

@@ -353,7 +353,7 @@ export default function AdminDashboard() {
                       {formatDateTime(event.startAt)} • {event.venue}
                     </p>
                   </div>
-                  <Badge tone="gold" icon="directions_car">
+                  <Badge tone="gold">
                     {formatNumber(Number(event.estimatedMotorcycles || 0) + Number(event.estimatedCars || 0))} kendaraan
                   </Badge>
                 </li>

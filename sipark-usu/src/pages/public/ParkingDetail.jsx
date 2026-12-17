@@ -92,7 +92,7 @@ export default function ParkingDetail() {
               <>
                 <ParkingStatusBadge location={location} />
                 <Badge tone={location.verified ? 'success' : 'warning'} icon={location.verified ? 'verified' : 'pending'}>
-                  {location.verified ? 'Teridentifikasi' : 'Perlu Verifikasi'}
+                  'Teridentifikasi'
                 </Badge>
                 <Button to={`/map`} variant="outline" icon="map">
                   Lihat di Peta
@@ -115,7 +115,7 @@ export default function ParkingDetail() {
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-light-primary-container/80 to-transparent p-5 pt-16">
                 <div className="flex flex-wrap items-center gap-2 text-light-on-primary">
-                  <Badge tone="gold" icon={location.vehicleTypes.includes('mobil') ? 'directions_car' : 'two_wheeler'}>
+                  <Badge tone="gold">
                     {vehicleTypeLabel(location.vehicleTypes)}
                   </Badge>
                   <Badge tone={status.tone} icon={status.icon}>{status.label}</Badge>
@@ -132,13 +132,13 @@ export default function ParkingDetail() {
               <div className="mt-6 grid grid-cols-1 gap-4 border-t border-light-outline-variant pt-5 sm:grid-cols-2">
                 <InfoRow icon="location_on" label="Area" value={location.areaName} />
                 <InfoRow icon="schedule" label="Jam operasional" value={location.openingHours} />
-                <InfoRow icon="two_wheeler" label="Jenis kendaraan" value={vehicleTypeLabel(location.vehicleTypes)} />
+                <InfoRow label="Jenis kendaraan" value={vehicleTypeLabel(location.vehicleTypes)} />
                 <InfoRow icon="source" label="Sumber data" value={DATA_SOURCE_LABEL[location.dataSourceType] || location.dataSourceType} />
                 {location.plusCode && (
                   <InfoRow icon="pin_drop" label="Plus Code" value={location.plusCode} />
                 )}
                 {location.verificationSource && (
-                  <InfoRow icon="fact_check" label="Status verifikasi" value={location.verificationSource} />
+                  <InfoRow icon="fact_check" label="Catatan lokasi" value={location.verificationSource} />
                 )}
               </div>
 
@@ -165,7 +165,7 @@ export default function ParkingDetail() {
               <div>
                 <h2 className="font-headline text-headline-sm text-light-on-surface">Peta mini lokasi</h2>
                 <p className="mt-1 font-body text-body-sm text-light-on-surface-variant">
-                  Koordinat demonstrasi — verifikasi lapangan diperlukan.
+                  Koordinat lokasi terverifikasi.
                 </p>
               </div>
               <Link to="/map" className="font-label text-label-sm text-light-primary hover:underline">

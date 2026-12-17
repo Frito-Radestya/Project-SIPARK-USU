@@ -5,7 +5,7 @@ import { useToast } from '../../context/ToastContext'
 import { useCollection, useDocument } from '../../hooks/useData'
 import { PRIORITIES, REPORT_CATEGORY_LABEL, REPORT_STATUS } from '../../lib/constants'
 import { changeReportStatus } from '../../lib/reportWorkflow'
-import { formatDateTime, timeAgo } from '../../lib/utils'
+import { formatDateTime, formatNumber, getParkingStatus, timeAgo } from '../../lib/utils'
 import MapView from '../../components/map/MapView'
 import {
   Alert,
@@ -175,6 +175,15 @@ export default function TaskDetail() {
                 icon="local_parking"
                 value={parkingLocation ? parkingLocation.name : 'Tidak terkait lokasi tertentu'}
               />
+              <InfoRow
+                label="Kondisi parkir saat ini"
+                icon="traffic"
+                value={
+                  parkingLocation
+                    ? `${getParkingStatus(parkingLocation).label} — ${formatNumber(parkingLocation.occupiedCount)}/${formatNumber(parkingLocation.capacity)} slot`
+                    : 'Tidak tersedia'
+                }
+              />
               <InfoRow label="Pelapor" icon="person" value={`${report.reporterName} (identitas tidak dipublikasikan)`} />
               <InfoRow label="Dilaporkan" icon="history" value={`${formatDateTime(report.createdAt)} • ${timeAgo(report.createdAt)}`} />
             </dl>
@@ -215,7 +224,7 @@ export default function TaskDetail() {
                       className="h-44 w-full object-cover transition-transform group-hover:scale-[1.02]"
                     />
                     <div className="flex items-center justify-between gap-2 p-2">
-                      <span className="truncate font-body text-body-sm text-light-on-surface">
+                      <span className="line-clamp-2 break-all font-body text-body-sm text-light-on-surface">
                         {attachment.fileName || 'Foto bukti'}
                       </span>
                       <Icon name="open_in_new" className="text-body-md text-light-primary" />
@@ -298,24 +307,35 @@ export default function TaskDetail() {
             <ol className="mt-3 space-y-2 font-body text-body-sm text-light-on-surface-variant">
               <li className="flex gap-2">
                 <Icon name="looks_one" className="mt-0.5 text-body-md text-light-primary" />
-                Menuju lokasi dan pastikan kondisi sesuai laporan.
+                Tinjau lokasi yang dilaporkan pada peta dan foto bukti.
               </li>
               <li className="flex gap-2">
                 <Icon name="looks_two" className="mt-0.5 text-body-md text-light-primary" />
-                Lakukan tindakan penertiban atau koordinasi dengan pihak terkait.
+                Datangi lokasi, periksa kondisi lapangan parkir (sudah penuh atau belum), lalu perbarui kondisi &amp; jumlah kendaraan terisi.
               </li>
               <li className="flex gap-2">
                 <Icon name="looks_3" className="mt-0.5 text-body-md text-light-primary" />
-                Unggah bukti hasil penanganan melalui halaman update.
+                Lakukan tindakan penertiban atau koordinasi dengan pihak terkait.
               </li>
               <li className="flex gap-2">
                 <Icon name="looks_4" className="mt-0.5 text-body-md text-light-primary" />
-                Tandai selesai agar pelapor menerima notifikasi.
+                Unggah bukti hasil penanganan, lalu tandai selesai agar pelapor menerima notifikasi.
               </li>
             </ol>
             <Button to={`/officer/tasks/${report.id}/update`} className="mt-3 w-full" size="sm" icon="edit_note" disabled={!canUpdate}>
-              Update Penanganan
+              Update Penanganan &amp; Kondisi Parkir
             </Button>
+            {parkingLocation && (
+              <Button
+                to={`/officer/parking/${parkingLocation.id}/update`}
+                className="mt-2 w-full"
+                size="sm"
+                variant="outline"
+                icon="tune"
+              >
+                Update Kapasitas Lokasi Parkir
+              </Button>
+            )}
             <Link to={`/officer/parking/${parkingLocation?.id || ''}`} className="mt-2 block text-center font-label text-label-sm text-light-primary hover:underline">
               Lihat lokasi parkir terkait
             </Link>

@@ -21,8 +21,8 @@ export const ROLE_HOME = {
 }
 
 export const VEHICLE_TYPES = [
-  { value: 'motor', label: 'Motor', icon: 'two_wheeler' },
-  { value: 'mobil', label: 'Mobil', icon: 'directions_car' },
+  { value: 'motor', label: 'Motor' },
+  { value: 'mobil', label: 'Mobil' },
   { value: 'bus', label: 'Bus / Kendaraan Besar', icon: 'directions_bus' },
 ]
 

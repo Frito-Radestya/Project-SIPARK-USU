@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="980" viewBox="0 0 1240 980">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4B5952"/></marker></defs>
+<rect width="1240" height="980" fill="#FFFFFF"/>
+<text x="24" y="32" font-family="Arial" font-size="18" font-weight="bold" fill="#13412E">Diagram Database Backend SIPARK USU (Firestore / Mode Demo)</text>
+<rect x="480" y="60" width="300" height="110" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="492" y="82" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">users</text>
+<text x="492" y="100" font-family="Arial" font-size="11" fill="#D9E4DE">id (UID) • fullName • email • role</text>
+<text x="492" y="117" font-family="Arial" font-size="11" fill="#D9E4DE">accountStatus • campusIdentifier</text>
+<text x="492" y="134" font-family="Arial" font-size="11" fill="#D9E4DE">phone • avatarUrl • assignedLocationIds[]</text>
+<rect x="60" y="60" width="320" height="110" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="72" y="82" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">parking_locations</text>
+<text x="72" y="100" font-family="Arial" font-size="11" fill="#D9E4DE">id • name • areaName • description</text>
+<text x="72" y="117" font-family="Arial" font-size="11" fill="#D9E4DE">vehicleTypes[] • capacity • occupiedCount</text>
+<text x="72" y="134" font-family="Arial" font-size="11" fill="#D9E4DE">geometry{lat,lng} • operationalStatus</text>
+<text x="72" y="151" font-family="Arial" font-size="11" fill="#D9E4DE">assignedOfficerId → users.id</text>
+<rect x="880" y="60" width="300" height="110" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="892" y="82" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">campus_features</text>
+<text x="892" y="100" font-family="Arial" font-size="11" fill="#D9E4DE">id • name • featureType</text>
+<text x="892" y="117" font-family="Arial" font-size="11" fill="#D9E4DE">(gerbang | gedung | fasilitas)</text>
+<text x="892" y="134" font-family="Arial" font-size="11" fill="#D9E4DE">geometry{lat,lng} • accessType • status</text>
+<rect x="60" y="230" width="320" height="95" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="72" y="252" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">parking_updates</text>
+<text x="72" y="270" font-family="Arial" font-size="11" fill="#D9E4DE">id • parkingLocationId → parking_locations.id</text>
+<text x="72" y="287" font-family="Arial" font-size="11" fill="#D9E4DE">officerId → users.id • previousCount → newCount</text>
+<text x="72" y="304" font-family="Arial" font-size="11" fill="#D9E4DE">condition • notes • createdAt</text>
+<rect x="480" y="230" width="300" height="110" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="492" y="252" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">reports</text>
+<text x="492" y="270" font-family="Arial" font-size="11" fill="#D9E4DE">id • ticketNumber (SPK-YYYY-XXXX)</text>
+<text x="492" y="287" font-family="Arial" font-size="11" fill="#D9E4DE">reporterId → users.id • assignedOfficerId → users.id</text>
+<text x="492" y="304" font-family="Arial" font-size="11" fill="#D9E4DE">parkingLocationId → parking_locations.id</text>
+<text x="492" y="321" font-family="Arial" font-size="11" fill="#D9E4DE">category • priority • status • attachments[]</text>
+<rect x="480" y="420" width="300" height="95" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="492" y="442" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">report_histories</text>
+<text x="492" y="460" font-family="Arial" font-size="11" fill="#D9E4DE">id • reportId → reports.id</text>
+<text x="492" y="477" font-family="Arial" font-size="11" fill="#D9E4DE">actorId → users.id • oldStatus → newStatus</text>
+<text x="492" y="494" font-family="Arial" font-size="11" fill="#D9E4DE">note • visibility • createdAt</text>
+<rect x="60" y="420" width="320" height="95" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="72" y="442" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">notifications</text>
+<text x="72" y="460" font-family="Arial" font-size="11" fill="#D9E4DE">id • userId → users.id • title • message</text>
+<text x="72" y="477" font-family="Arial" font-size="11" fill="#D9E4DE">type • targetType • targetId</text>
+<text x="72" y="494" font-family="Arial" font-size="11" fill="#D9E4DE">readAt • createdAt</text>
+<rect x="880" y="230" width="300" height="110" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="892" y="252" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">events</text>
+<text x="892" y="270" font-family="Arial" font-size="11" fill="#D9E4DE">id • name • category • venue</text>
+<text x="892" y="287" font-family="Arial" font-size="11" fill="#D9E4DE">startAt • endAt • estimated*</text>
+<text x="892" y="304" font-family="Arial" font-size="11" fill="#D9E4DE">bannerUrl • publicationStatus • eventStatus</text>
+<text x="892" y="321" font-family="Arial" font-size="11" fill="#D9E4DE">relatedParkingIds[] → parking_locations.id</text>
+<rect x="880" y="420" width="300" height="95" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="892" y="442" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">event_parking_simulations</text>
+<text x="892" y="460" font-family="Arial" font-size="11" fill="#D9E4DE">id • eventId → events.id • scenarioName</text>
+<text x="892" y="477" font-family="Arial" font-size="11" fill="#D9E4DE">totalDemand • totalCapacity</text>
+<text x="892" y="494" font-family="Arial" font-size="11" fill="#D9E4DE">capacityDifference • includedLocationIds[]</text>
+<rect x="880" y="560" width="300" height="85" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="892" y="582" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">temporary_parking</text>
+<text x="892" y="600" font-family="Arial" font-size="11" fill="#D9E4DE">id • eventId → events.id • name</text>
+<text x="892" y="617" font-family="Arial" font-size="11" fill="#D9E4DE">motorcycleCapacity • carCapacity • geometry</text>
+<rect x="60" y="560" width="320" height="150" rx="10" fill="#13412E" stroke="#E5B342" stroke-width="2"/>
+<text x="72" y="582" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">Konten &amp; Audit</text>
+<text x="72" y="600" font-family="Arial" font-size="11" fill="#D9E4DE">articles (id, title, slug, category, ...)</text>
+<text x="72" y="617" font-family="Arial" font-size="11" fill="#D9E4DE">announcements (id, title, category, ...)</text>
+<text x="72" y="634" font-family="Arial" font-size="11" fill="#D9E4DE">activity_logs (id, actorId, action, entityType,</text>
+<text x="72" y="651" font-family="Arial" font-size="11" fill="#D9E4DE">  entityId, metadata, createdAt)</text>
+<text x="72" y="668" font-family="Arial" font-size="11" fill="#D9E4DE">settings/app (appName, staleThresholdHours, ...)</text>
+<line x1="380" y1="110" x2="480" y2="110" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="430.0" y="105.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">1 : N (officer)</text>
+<line x1="480" y1="145" x2="380" y2="145" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="430.0" y="140.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">1 : N (reports)</text>
+<line x1="220" y1="170" x2="220" y2="230" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="220.0" y="195.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">1 : N</text>
+<line x1="380" y1="285" x2="480" y2="285" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="430.0" y="280.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">reporter / officer</text>
+<line x1="630" y1="340" x2="630" y2="420" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="630.0" y="375.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">1 : N</text>
+<line x1="900" y1="330" x2="900" y2="420" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="900.0" y="370.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">1 : N</text>
+<line x1="880" y1="470" x2="880" y2="560" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="880.0" y="510.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">1 : N</text>
+<line x1="780" y1="115" x2="880" y2="115" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="830.0" y="110.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">N : M (relatedParkingIds)</text>
+<line x1="860" y1="290" x2="780" y2="190" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="820.0" y="235.0" font-family="Arial" font-size="10" fill="#333" text-anchor="middle">relatedParkingIds</text>
+<line x1="300" y1="170" x2="300" y2="230" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="300" y1="155" x2="300" y2="230" stroke="#4B5952" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="24" y="760" font-family="Arial" font-size="11" fill="#555">Catatan: (1) parking_locations.assignedOfficerId → users.id; (2) events.relatedParkingIds[] berisi ID lokasi parkir (relasi banyak-ke-banyak);</text>
+<text x="24" y="778" font-family="Arial" font-size="11" fill="#555">(3) reports.parkingLocationId &amp; assignedOfficerId → relasi ke koleksi terkait; (4) notifications.targetId merujuk ke dokumen sesuai targetType (report/announcement/event).</text>
+<text x="24" y="796" font-family="Arial" font-size="11" fill="#555">(5) Semua koleksi bertipe dokumen JSON (NoSQL) di Cloud Firestore; mode demo memakai struktur koleksi yang sama di localStorage.</text>
+</svg>

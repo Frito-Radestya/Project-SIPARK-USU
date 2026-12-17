@@ -130,7 +130,6 @@ export default function EventsList() {
         <StatCard
           label="Total Estimasi Kendaraan"
           value={formatNumber(totalVehiclesEstimated)}
-          icon="directions_car"
           hint="Motor dan mobil akumulatif"
         />
       </div>

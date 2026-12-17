@@ -112,8 +112,8 @@ export default function EventDetail() {
 
             <div className="mt-6 grid grid-cols-1 gap-4 border-t border-light-outline-variant pt-5 sm:grid-cols-2">
               <InfoRow icon="groups" label="Estimasi peserta" value={`${formatNumber(event.estimatedAttendees)} orang`} />
-              <InfoRow icon="two_wheeler" label="Estimasi motor" value={`${formatNumber(event.estimatedMotorcycles)} unit`} />
-              <InfoRow icon="directions_car" label="Estimasi mobil" value={`${formatNumber(event.estimatedCars)} unit`} />
+              <InfoRow label="Estimasi motor" value={`${formatNumber(event.estimatedMotorcycles)} unit`} />
+              <InfoRow label="Estimasi mobil" value={`${formatNumber(event.estimatedCars)} unit`} />
               <InfoRow icon="event" label="Status kegiatan" value={event.eventStatus.replace('_', ' ')} />
             </div>
           </Card>

@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+
+/* Spacing responsif: lebih rapat di layar kecil */
+:root {
+  --sipark-section: 56px;
+  --sipark-page-margin: 24px;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --sipark-section: 30px;
+    --sipark-page-margin: 14px;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

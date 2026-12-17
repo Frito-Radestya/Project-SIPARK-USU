@@ -96,7 +96,7 @@ export default function Login() {
                 className="rounded border border-light-outline-variant bg-light-surface px-2.5 py-2 text-left transition-colors hover:border-light-primary"
               >
                 <span className="block font-label text-label-sm text-light-primary">{account.label}</span>
-                <span className="block truncate font-body text-body-sm text-light-on-surface-variant">{account.email}</span>
+                <span className="block break-all font-body text-body-sm text-light-on-surface-variant">{account.email}</span>
                 <span className="block font-mono text-[11px] text-light-outline">{account.password}</span>
               </button>
             ))}

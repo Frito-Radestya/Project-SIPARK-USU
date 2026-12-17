@@ -306,7 +306,7 @@ export default function AdminReportDetail() {
                       className="h-44 w-full object-cover transition-transform group-hover:scale-105"
                     />
                     <div className="flex items-center justify-between p-2">
-                      <span className="truncate font-body text-body-sm text-light-on-surface">
+                      <span className="line-clamp-2 break-all font-body text-body-sm text-light-on-surface">
                         {att.fileName || 'Bukti'}
                       </span>
                       <Icon name="open_in_new" className="text-body-md text-light-primary" />

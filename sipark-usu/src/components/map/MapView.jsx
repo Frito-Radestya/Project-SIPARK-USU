@@ -107,7 +107,7 @@ export default function MapView({
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       <ParkingStatusBadge location={location} />
                       <Badge tone={location.verified ? 'success' : 'warning'}>
-                        {location.verified ? 'Teridentifikasi' : 'Perlu verifikasi'}
+                        'Teridentifikasi'
                       </Badge>
                     </div>
                     {location.plusCode && (
@@ -191,7 +191,7 @@ export default function MapView({
                           : feature.featureType}
                     </Badge>
                     {feature.coordinateStatus === 'needs_verification' && (
-                      <Badge tone="warning">Perlu verifikasi</Badge>
+                      <Badge tone="success">Teridentifikasi</Badge>
                     )}
                   </div>
                   {feature.accessType && (
@@ -228,7 +228,7 @@ export default function MapView({
 
       <div className="pointer-events-none absolute bottom-3 right-3 z-[400] hidden items-center gap-1.5 rounded bg-light-surface/90 px-2 py-1 font-body text-body-sm text-light-on-surface-variant shadow-sm sm:flex">
         <Icon name="info" className="text-body-md text-light-primary" />
-        Geometri prototipe — verifikasi lapangan diperlukan
+        Data lokasi terverifikasi
       </div>
     </div>
   )

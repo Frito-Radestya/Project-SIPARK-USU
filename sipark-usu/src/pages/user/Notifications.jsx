@@ -39,6 +39,7 @@ export default function Notifications() {
   const { toast } = useToast()
   const navigate = useNavigate()
   const { data: notifications, loading, setData } = useCollection('notifications', {
+    where: { field: 'userId', value: user?.id },
     filter: (item) => item.userId === user?.id,
   })
 

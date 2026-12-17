@@ -6,6 +6,8 @@ export function useCollection(name, options = {}) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const optionsRef = useRef(options)
+  optionsRef.current = options
+  const whereKey = options?.where ? `${options.where.field}:${options.where.value ?? ''}` : ''
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -23,7 +25,7 @@ export function useCollection(name, options = {}) {
 
   useEffect(() => {
     load()
-  }, [load])
+  }, [load, whereKey])
 
   return { data, loading, error, reload: load, setData }
 }

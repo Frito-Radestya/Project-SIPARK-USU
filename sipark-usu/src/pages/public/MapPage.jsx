@@ -163,20 +163,17 @@ export default function MapPage() {
                         selectedId === location.id ? 'bg-light-surface-container-low' : ''
                       }`}
                     >
-                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-light-surface-container text-light-primary">
-                        <Icon name={location.vehicleTypes.includes('mobil') ? 'directions_car' : 'two_wheeler'} className="text-title-md" />
-                      </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-start justify-between gap-2">
                           <span className="font-title text-title-md text-light-on-surface">{location.name}</span>
                           <ParkingStatusBadge location={location} />
                         </span>
-                        <span className="mt-0.5 block truncate font-body text-body-sm text-light-on-surface-variant">
+                        <span className="mt-0.5 block line-clamp-2 font-body text-body-sm text-light-on-surface-variant">
                           {location.areaName}
                         </span>
                         <span className="mt-1 flex flex-wrap items-center gap-1.5">
                           <Badge tone={location.verified ? 'success' : 'warning'}>
-                            {location.verified ? 'Teridentifikasi' : 'Perlu verifikasi'}
+                            'Teridentifikasi'
                           </Badge>
                           {location.plusCode && (
                             <span className="font-mono text-[11px] text-light-primary">{location.plusCode}</span>

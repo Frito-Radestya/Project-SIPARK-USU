@@ -125,7 +125,7 @@ export default function OfficerParkingDetail() {
             <div className="mt-5 grid grid-cols-2 gap-3 border-t border-light-outline-variant pt-4 sm:grid-cols-4">
               {[
                 ['Kapasitas', formatNumber(location.capacity), 'grid_view'],
-                ['Terisi', formatNumber(location.occupiedCount), 'directions_car'],
+                ['Terisi', formatNumber(location.occupiedCount), 'local_parking'],
                 ['Sisa Slot', formatNumber(remainingSlots(location)), 'ev_station'],
                 ['Okupansi', `${occupancyPercent(location)}%`, 'speed'],
               ].map(([label, value, icon]) => (
@@ -149,7 +149,7 @@ export default function OfficerParkingDetail() {
 
             <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-light-outline-variant pt-4 sm:grid-cols-2">
               <InfoRow label="Area" icon="place" value={location.areaName} />
-              <InfoRow label="Jenis kendaraan" icon="two_wheeler" value={vehicleTypeLabel(location.vehicleTypes)} />
+              <InfoRow label="Jenis kendaraan" value={vehicleTypeLabel(location.vehicleTypes)} />
               <InfoRow label="Jam operasional" icon="schedule" value={location.openingHours} />
               <InfoRow label="Status operasional" icon="power_settings_new" value={location.operationalStatus === 'aktif' ? 'Beroperasi' : 'Tidak beroperasi'} />
             </dl>

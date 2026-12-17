@@ -119,8 +119,8 @@ export default function TemporaryParkingList() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard label="Total Area Sementara" value={formatNumber(areas.length)} icon="car_rental" />
-        <StatCard label="Kapasitas Tambahan Motor" value={formatNumber(totalMotor)} icon="two_wheeler" tone="warning" />
-        <StatCard label="Kapasitas Tambahan Mobil" value={formatNumber(totalCar)} icon="directions_car" tone="info" />
+        <StatCard label="Kapasitas Tambahan Motor" value={formatNumber(totalMotor)} tone="warning" />
+        <StatCard label="Kapasitas Tambahan Mobil" value={formatNumber(totalCar)} tone="info" />
       </div>
 
       <Card className="p-4">

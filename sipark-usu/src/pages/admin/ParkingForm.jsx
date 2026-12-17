@@ -298,7 +298,7 @@ export default function ParkingForm() {
           <FormField
             label="Fasilitas"
             htmlFor="facilities"
-            hint="Pisahkan dengan koma. Contoh: Penerangan, CCTV, Jalur Difabel."
+            hint="Pisahkan dengan koma. Contoh: Penerangan, CCTV, Pos Petugas."
             className="mt-4"
           >
             <Input id="facilities" value={form.facilities} onChange={(event) => update('facilities', event.target.value)} />
@@ -306,7 +306,7 @@ export default function ParkingForm() {
 
           <div className="mt-4 flex flex-wrap items-center gap-2 rounded border border-light-outline-variant bg-light-surface-container-low p-3">
             <Badge tone="neutral" icon="grid_view">Kapasitas {formatNumber(form.capacity)}</Badge>
-            <Badge tone="neutral" icon="directions_car">Terisi {formatNumber(form.occupiedCount)}</Badge>
+            <Badge tone="neutral">Terisi {formatNumber(form.occupiedCount)}</Badge>
             <Badge tone={occupancyPercent({ capacity: form.capacity, occupiedCount: form.occupiedCount }) >= 100 ? 'error' : 'success'}>
               Okupansi {occupancyPercent({ capacity: form.capacity, occupiedCount: form.occupiedCount })}%
             </Badge>

@@ -124,8 +124,16 @@ export default function CreateReport() {
         ]
       }
 
-      const existing = await listDocs('reports')
-      const ticketNumber = generateTicketNumber(existing)
+      let existing = null
+      try {
+        existing = await listDocs('reports')
+      } catch {
+        // Pengguna biasa tidak diizinkan membaca seluruh laporan (aturan Firestore).
+        existing = null
+      }
+      const ticketNumber = existing
+        ? generateTicketNumber(existing)
+        : `SPK-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`
 
       const created = await createDoc('reports', {
         ticketNumber,

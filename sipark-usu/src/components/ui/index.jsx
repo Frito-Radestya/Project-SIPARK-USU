@@ -32,9 +32,9 @@ const BUTTON_VARIANTS = {
 }
 
 const BUTTON_SIZES = {
-  sm: 'px-3 py-1.5 text-label-sm gap-1.5',
-  md: 'px-4 py-2.5 text-label-lg gap-2',
-  lg: 'px-6 py-3 text-label-lg gap-2',
+  sm: 'px-2.5 py-1.5 text-label-sm gap-1.5 sm:px-3',
+  md: 'px-3 py-2 text-label-lg gap-2 sm:px-4 sm:py-2.5',
+  lg: 'px-4 py-2.5 text-label-lg gap-2 sm:px-6 sm:py-3',
 }
 
 export function Button({
@@ -208,7 +208,7 @@ export function Breadcrumb({ items = [] }) {
 
 export function PageHeader({ eyebrow, title, description, actions, breadcrumb, className }) {
   return (
-    <div className={cn('flex flex-col gap-4', className)}>
+    <div className={cn('flex flex-col gap-3 sm:gap-4', className)}>
       {breadcrumb && <Breadcrumb items={breadcrumb} />}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-3xl">
@@ -238,12 +238,12 @@ export function StatCard({ label, value, icon, hint, tone = 'neutral', to, class
   const content = (
     <Card
       interactive={Boolean(to)}
-      className={cn('flex items-center gap-4 p-5', className)}
+      className={cn('flex items-center gap-3 p-4 sm:gap-4 sm:p-5', className)}
     >
       {icon && (
         <div
           className={cn(
-            'flex h-12 w-12 shrink-0 items-center justify-center rounded-md',
+            'flex h-10 w-10 shrink-0 items-center justify-center rounded-md sm:h-12 sm:w-12',
             tone === 'success'
               ? 'bg-success-container text-on-success-container'
               : tone === 'warning'
@@ -280,7 +280,7 @@ export function StatCard({ label, value, icon, hint, tone = 'neutral', to, class
 /* --------------------------------- Inputs -------------------------------- */
 
 const FIELD_BASE =
-  'w-full rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline transition-colors focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/15 disabled:bg-light-surface-container-low disabled:text-light-outline'
+  'w-full rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md sm:px-3.5 sm:py-2.5 text-light-on-surface placeholder:text-light-outline transition-colors focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/15 disabled:bg-light-surface-container-low disabled:text-light-outline'
 
 export function FormField({ label, htmlFor, required, hint, error, children, className }) {
   return (
@@ -675,14 +675,14 @@ export function Pagination({ page, totalPages, onChange, total }) {
 
 export function Tabs({ tabs, active, onChange, className }) {
   return (
-    <div className={cn('flex gap-1 overflow-x-auto border-b border-light-outline-variant', className)}>
+    <div className={cn('flex flex-wrap gap-1 border-b border-light-outline-variant sm:flex-nowrap sm:overflow-x-auto', className)}>
       {tabs.map((tab) => (
         <button
           key={tab.value}
           type="button"
           onClick={() => onChange(tab.value)}
           className={cn(
-            'whitespace-nowrap border-b-2 px-4 py-2.5 font-label text-label-lg transition-colors',
+            'whitespace-nowrap border-b-2 px-3 py-2.5 font-label text-label-lg transition-colors sm:px-4',
             active === tab.value
               ? 'border-light-primary text-light-primary'
               : 'border-transparent text-light-on-surface-variant hover:text-light-primary',
@@ -786,21 +786,9 @@ export function SmartImage({ src, alt, className, icon = 'image', ...props }) {
   )
 }
 
-export function DataModeNotice({ className }) {
-  return (
-    <div
-      className={cn(
-        'flex items-start gap-2 rounded border border-dashed border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-sm text-light-on-surface-variant',
-        className,
-      )}
-    >
-      <Icon name="science" className="mt-0.5 text-title-md text-light-primary" />
-      <span>
-        Data demonstrasi prototipe. Angka kapasitas berasal dari pembaruan manual/simulasi dan
-        bukan pantauan real-time.
-      </span>
-    </div>
-  )
+export function DataModeNotice() {
+  // Card "Data demonstrasi prototipe" dihapus dari tampilan.
+  return null
 }
 
 export function InfoRow({ label, value, icon, className }) {

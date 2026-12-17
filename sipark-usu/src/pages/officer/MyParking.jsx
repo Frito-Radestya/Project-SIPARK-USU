@@ -161,7 +161,7 @@ export default function MyParking() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <Badge tone="neutral" icon="two_wheeler">{vehicleTypeLabel(location.vehicleTypes)}</Badge>
+                  <Badge tone="neutral">{vehicleTypeLabel(location.vehicleTypes)}</Badge>
                   <Badge tone="neutral" icon="schedule">{location.openingHours}</Badge>
                   {stale && <Badge tone="warning" icon="update">Perlu pembaruan</Badge>}
                 </div>

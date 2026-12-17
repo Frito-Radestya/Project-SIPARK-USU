@@ -126,7 +126,7 @@ export default function Education() {
               </div>
             </Card>
 
-            /* Menampilkan hasil pencarian dan daftar artikel */
+            {/* Menampilkan hasil pencarian dan daftar artikel */}
             {filtered.length === 0 ? (
               <Card>
                 <EmptyState

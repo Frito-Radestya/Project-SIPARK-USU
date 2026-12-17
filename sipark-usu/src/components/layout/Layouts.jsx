@@ -22,7 +22,7 @@ export function Brand({ variant = 'light', compact = false }) {
       <div
         className={cn(
           'flex items-center justify-center rounded-md border',
-          compact ? 'h-9 w-9' : 'h-11 w-11',
+          compact ? 'h-9 w-9' : 'h-10 w-10 sm:h-11 sm:w-11',
           isDark
             ? 'border-gold-accent/40 bg-light-primary-container text-gold-accent'
             : 'border-gold-accent/40 bg-light-primary text-gold-accent',
@@ -43,7 +43,7 @@ export function Brand({ variant = 'light', compact = false }) {
         {!compact && (
           <span
             className={cn(
-              'font-label text-label-sm uppercase tracking-wider',
+              'font-label text-[10px] uppercase tracking-wider sm:text-label-sm',
               isDark ? 'text-gold-accent' : 'text-light-on-surface-variant',
             )}
           >
@@ -89,13 +89,13 @@ export function PublicLayout() {
     <div className="flex min-h-screen flex-col bg-light-surface">
       {/* Utility bar */}
       <div className="bg-light-primary text-light-on-primary">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-page-margin">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 py-2">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-page-margin sm:gap-3">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 py-1.5 sm:gap-x-6 sm:py-2">
             <span className="inline-flex items-center gap-1.5 font-body text-body-sm">
               <Icon name="call" className="text-body-md text-gold-accent" />
               (061) 821-1633
             </span>
-            <span className="inline-flex items-center gap-1.5 font-body text-body-sm">
+            <span className="hidden items-center gap-1.5 font-body text-body-sm sm:inline-flex">
               <Icon name="mail" className="text-body-md text-gold-accent" />
               sipark@usu.ac.id
             </span>
@@ -241,8 +241,8 @@ export function PublicLayout() {
       </main>
 
       <footer className="bg-light-primary text-light-on-primary">
-        <div className="mx-auto max-w-7xl px-page-margin py-12">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto max-w-7xl px-page-margin py-8 sm:py-12">
+          <div className="grid grid-cols-1 gap-6 sm:gap-10 md:grid-cols-2 lg:grid-cols-4">
             <div className="lg:col-span-1">
               <Brand variant="dark" />
               <p className="mt-4 font-body text-body-sm text-light-on-primary-container">
@@ -382,7 +382,7 @@ function NotificationMenu({ user }) {
 
   useEffect(() => {
     if (!user) return
-    listDocs('notifications', { filter: (item) => item.userId === user.id }).then((data) =>
+    listDocs('notifications', { where: { field: 'userId', value: user.id }, filter: (item) => item.userId === user.id }).then((data) =>
       setItems(data.slice(0, 6)),
     )
   }, [user, open])
@@ -461,7 +461,7 @@ function NotificationMenu({ user }) {
                       </span>
                       <span className="min-w-0">
                         <span className="block font-label text-label-sm text-light-on-surface">{item.title}</span>
-                        <span className="mt-0.5 block truncate font-body text-body-sm text-light-on-surface-variant">
+                        <span className="mt-0.5 block line-clamp-2 font-body text-body-sm text-light-on-surface-variant">
                           {item.message}
                         </span>
                       </span>
@@ -493,7 +493,7 @@ function NavItems({ items, onNavigate }) {
     <NavLink
       key={item.to}
       to={item.to}
-      end={item.end}
+      end={item.end ?? true}
       onClick={onNavigate}
       className={({ isActive }) =>
         cn(
@@ -574,7 +574,7 @@ export function DashboardLayout({ role, children }) {
         </button>
         <div className="mt-2 rounded bg-light-primary-container p-3">
           <p className="font-label text-label-sm text-light-on-primary">{user?.fullName}</p>
-          <p className="truncate font-body text-body-sm text-light-on-primary-container">{user?.email}</p>
+          <p className="break-all font-body text-body-sm text-light-on-primary-container">{user?.email}</p>
         </div>
       </div>
     </div>
@@ -592,7 +592,7 @@ export function DashboardLayout({ role, children }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-light-outline-variant bg-light-surface px-4 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-light-outline-variant bg-light-surface px-3 sm:h-16 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -631,7 +631,7 @@ export function DashboardLayout({ role, children }) {
                   <div className="absolute right-0 z-40 mt-2 w-56 overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest shadow-float">
                     <div className="border-b border-light-outline-variant px-4 py-3">
                       <p className="font-label text-label-lg text-light-on-surface">{user?.fullName}</p>
-                      <p className="truncate font-body text-body-sm text-light-on-surface-variant">{user?.email}</p>
+                      <p className="break-all font-body text-body-sm text-light-on-surface-variant">{user?.email}</p>
                       <Badge tone="gold" className="mt-1.5">{ROLE_LABEL[user?.role]}</Badge>
                     </div>
                     <Link
@@ -663,7 +663,7 @@ export function DashboardLayout({ role, children }) {
           </div>
         </header>
 
-        <main className="w-full flex-1 p-4 sm:p-6">
+        <main className="w-full flex-1 p-3 sm:p-6">
           <div className="mx-auto w-full max-w-6xl animate-fade-in">{children}</div>
         </main>
 

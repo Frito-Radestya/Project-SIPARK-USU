@@ -28,9 +28,11 @@ const QUICK_ACTIONS = [
 export default function UserDashboard() {
   const { user } = useAuth()
   const { data: reports, loading } = useCollection('reports', {
+    where: { field: 'reporterId', value: user?.id },
     filter: (item) => item.reporterId === user?.id,
   })
   const { data: notifications } = useCollection('notifications', {
+    where: { field: 'userId', value: user?.id },
     filter: (item) => item.userId === user?.id,
   })
   const { data: events } = useCollection('events')
